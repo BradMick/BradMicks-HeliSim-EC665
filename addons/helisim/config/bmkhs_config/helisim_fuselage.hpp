@@ -60,11 +60,11 @@
             //Solved in Core's rig with the main rotor tables: max range, 129 kt, trims 5 deg nose low.
             dragCoefTable[] =
             {
-             {   0, 0.356}
-            ,{2000, 0.356}
-            ,{4000, 0.356}
-            ,{6000, 0.356}
-            ,{8000, 0.356}
+             {   0, 0.256}
+            ,{2000, 0.256}
+            ,{4000, 0.256}
+            ,{6000, 0.256}
+            ,{8000, 0.256}
             };
             panels[] =
             {

@@ -31,10 +31,6 @@
 //
 //  coneAngle    - deg at full collective. Coning lifts the tips, so the thrust position
 //                 moves inboard and the disc carries a vertical arm.
-//  flapBackRollMax / flapBackPitchMax - deg at an advance ratio of 1.0. The advancing blade
-//                 lifts more than the retreating one, so the disc tilts as speed builds.
-//                 Applied as blade flap, which moves both the thrust position and its
-//                 direction - it is NOT also applied to the lift coefficient.
 //  rollLiftCoef / pitchLiftCoef - the cyclic lift coefficient, independent of the
 //                 collective's. This is what makes the fore/aft and left/right blades carry
 //                 different lift, so the pitch and roll moments come out of real forces at
@@ -76,8 +72,6 @@
             rollFlapMax      =   7.0;
 
             coneAngle        = 12.0;  //deg at full collective
-            flapBackRollMax  = 15.0;  //deg per unit advance ratio
-            flapBackPitchMax =  9.0;  //deg per unit advance ratio
             rollLiftCoef     = 0.348;
             pitchLiftCoef    = 0.776;
             gndEffValue      = 1.225;
@@ -96,11 +90,11 @@
             //torque to 1/36 of it by 60 kt, so power-on autos overrun the engines.
             liftCoefTable[] = {
                         {"A/S", 0.00, 5.30, 10.59, 15.89, 21.18, 26.48, 31.77, 36.01, 36.85, 41.07, 45.29, 49.50, 53.72, 57.93, 62.15, 66.36, 71.10, 75.84, 92.60}
-                        ,{0.000, 0.0379, 0.0401, 0.0437, 0.0472, 0.0499, 0.0509, 0.0521, 0.0524, 0.0525, 0.0531, 0.0527, 0.0514, 0.0501, 0.0484, 0.0468, 0.0450, 0.0420, 0.0407, 0.0363}
-                        ,{0.850, 0.3579, 0.3781, 0.4122, 0.4452, 0.4707, 0.4799, 0.4915, 0.4941, 0.4949, 0.5007, 0.4968, 0.4851, 0.4730, 0.4563, 0.4417, 0.4241, 0.3960, 0.3843, 0.3428}
-                        ,{0.900, 0.3425, 0.3618, 0.3945, 0.4261, 0.4505, 0.4593, 0.4704, 0.4728, 0.4736, 0.4791, 0.4754, 0.4642, 0.4526, 0.4367, 0.4227, 0.4058, 0.3790, 0.3677, 0.3280}
-                        ,{0.950, 0.3160, 0.3339, 0.3640, 0.3931, 0.4157, 0.4238, 0.4340, 0.4363, 0.4370, 0.4421, 0.4387, 0.4283, 0.4176, 0.4030, 0.3900, 0.3745, 0.3497, 0.3393, 0.3027}
-                        ,{1.000, 0.2742, 0.2896, 0.3158, 0.3410, 0.3606, 0.3676, 0.3765, 0.3785, 0.3791, 0.3835, 0.3806, 0.3716, 0.3623, 0.3496, 0.3383, 0.3248, 0.3033, 0.2944, 0.2626}
+                        ,{0.000, 0.0379, 0.0401, 0.0439, 0.0477, 0.0508, 0.0525, 0.0546, 0.0557, 0.0559, 0.0574, 0.0577, 0.0569, 0.0556, 0.0534, 0.0510, 0.0478, 0.0427, 0.0396, 0.0285}
+                        ,{0.850, 0.3579, 0.3786, 0.4140, 0.4496, 0.4797, 0.4951, 0.5151, 0.5250, 0.5274, 0.5415, 0.5446, 0.5364, 0.5249, 0.5038, 0.4811, 0.4507, 0.4028, 0.3732, 0.2686}
+                        ,{0.900, 0.3425, 0.3623, 0.3962, 0.4303, 0.4590, 0.4738, 0.4930, 0.5025, 0.5047, 0.5182, 0.5212, 0.5134, 0.5024, 0.4821, 0.4604, 0.4313, 0.3855, 0.3572, 0.2571}
+                        ,{0.950, 0.3160, 0.3343, 0.3656, 0.3970, 0.4236, 0.4372, 0.4549, 0.4636, 0.4657, 0.4782, 0.4809, 0.4737, 0.4635, 0.4448, 0.4248, 0.3979, 0.3557, 0.3295, 0.2372}
+                        ,{1.000, 0.2742, 0.2900, 0.3171, 0.3444, 0.3674, 0.3793, 0.3946, 0.4022, 0.4040, 0.4148, 0.4172, 0.4109, 0.4021, 0.3859, 0.3685, 0.3452, 0.3085, 0.2859, 0.2058}
                         };
             dragCoefTable[] = {
                         {"A/S", 0.00, 5.30, 10.59, 15.89, 21.18, 26.48, 31.77, 36.01, 36.85, 41.07, 45.29, 49.50, 53.72, 57.93, 62.15, 66.36, 71.10, 75.84, 92.60}
@@ -138,8 +132,6 @@
             rollFlapMax      = 0.0;
 
             coneAngle        = 0.0;
-            flapBackRollMax  = 0.0;
-            flapBackPitchMax = 0.0;
             rollLiftCoef     = 0.0;
             pitchLiftCoef    = 0.0;
             gndEffValue      = 1.0;
