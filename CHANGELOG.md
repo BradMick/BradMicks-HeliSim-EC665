@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.2.2.0
+
+**Requires HeliSim Core 1.4.4.0.**
+
+- Start fuel lowered so a start stays under the 750 C start limit in every environment, even
+  with the power lever brought to IDLE straight after START - about 642 C on a standard day,
+  721 C in Central Asia summer. Self-sustaining in about 26-28 s.
+
 ## 1.2.1.0
 
 **Requires HeliSim Core 1.4.2.0.**

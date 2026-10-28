@@ -139,7 +139,7 @@
                 fuelFly  = 3.136;        //WIDE OPEN - the governor cuts back from here
 
                 //Fuel metered at light-off as a fraction of idle fuel. Sets the start PEAK.
-                startFuelBase = 0.06;    //start mirrors the AH-64D: lever IDLE at 7 s, 52% in ~20-25 s, peak ~620-660 C
+                startFuelBase = 0.0;     //keeps the start under startTgt 750 C in every Core environment, lever to IDLE at once (rig worst 721 C, Central Asia Summer; 642 C standard day), 52% at ~27 s
 
                 ffwdGain = 1.00;         //collective anticipation - the load demand spindle
 
