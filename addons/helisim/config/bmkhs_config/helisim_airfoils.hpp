@@ -9,7 +9,7 @@
     //            it exactly, so a name that matches nothing is a config error.
     //  table[] - {AoA deg, CL, CD}, interpolated. The +/-90 and +/-180 rows anchor the curve
     //            through the reversed-flow regions and must not be edited.
-    numAirfoils = 2;
+    numAirfoils = 3;
     class Airfoils {
         class Airfoil01 {
             name = "NACA 0012";
@@ -54,6 +54,34 @@
             {   15.75,         1.60280,       0.04913    },  //11 -
             {   17.5,          1.58700,       0.07067    },  //12 -
             {   19.0,          1.55500,       0.09291    },  //13 -
+            {   90.0,          0.0,           0.0        },  //14 - DO NOT CHANGE!!
+            {   135.0,         -0.5,          -0.5       },  //15 - DO NOT CHANGE!!
+            {   180.0,         0.0,           0.0        }   //16 - DO NOT CHANGE!!
+        };
+        };
+        class Airfoil03 {
+            //Flat plate, AIRCRAFT_GUIDE.md "A section of your own". 3-8 deg: cl thin-airfoil, cd = cl*tan(AoA),
+            //normal force only (NACA TN 3221 p.4). 15/30 deg: TN 3221 p.5's wall-corrected pressures. Friction
+            //0.0062 both faces to 8 deg, the lower face's half above (Prandtl-Schlichting, laminar start; Stern,
+            //ME:5160, pp.8-10).
+            name = "Laminar Flat Plate";
+            table[] =
+        {
+        //------AoA-{0}----------CL-{1}--------CD-{2}-------------
+            {   -180.0,        0.0,           0.0        },  //0  - DO NOT CHANGE!!
+            {   -135.0,        0.5,           0.5        },  //1  - DO NOT CHANGE!!
+            {   -90.0,         0.0,           0.0        },  //2  - DO NOT CHANGE!!
+            {   -30.0,         -1.04790,      0.60770    },  //3  -
+            {   -15.0,         -0.80170,      0.21780    },  //4  -
+            {   -8.0,          -0.87730,      0.12940    },  //5  -
+            {   -6.0,          -0.65800,      0.07530    },  //6  -
+            {   -3.0,          -0.32900,      0.02340    },  //7  -
+            {   0.0,           0.00000,       0.00620    },  //8  -
+            {   3.0,           0.32900,       0.02340    },  //9  -
+            {   6.0,           0.65800,       0.07530    },  //10 -
+            {   8.0,           0.87730,       0.12940    },  //11 -
+            {   15.0,          0.80170,       0.21780    },  //12 -
+            {   30.0,          1.04790,       0.60770    },  //13 -
             {   90.0,          0.0,           0.0        },  //14 - DO NOT CHANGE!!
             {   135.0,         -0.5,          -0.5       },  //15 - DO NOT CHANGE!!
             {   180.0,         0.0,           0.0        }   //16 - DO NOT CHANGE!!
