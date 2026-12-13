@@ -46,6 +46,11 @@
   the rigid body.
 - Core 1.6 config: rotor table airspeeds in kt, `autoTorque` per fpm; the auto attitude rows and
   `casualModeCom` removed (Core no longer reads them).
+- HMD trim ball, pilot and gunner: BW-Mod's helmet display ball showed bank; it now shows
+  HeliSim's ball (`bmkhs_aero_beta_g`), full scale at 0.15 g as the AH-64D's and UH-60's, set on
+  each crew member's own machine as on the AH-64D. BW-Mod's display drew it on the high side, so
+  the override swaps its ends. Flown 2026-12-13 in the pilot's seat: "ball reads correct now"; the
+  gunner's seat not yet flown.
 - Against the targets, in Core's rig at 4,923 kg, sea level:
   - Torque, points above the power curve: +2.3 / +0.8 / -0.5 / -0.3 / -0.3 / -0.3 / -0.4 / -0.3 /
     -0.2 at 0 / 21 / 41 / 70 / 88 / 96 / 121 / 129 / 138 kt (the hover 69.2% against 66.9%).
