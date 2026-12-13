@@ -13,8 +13,11 @@
     fwdCgLimit          = 1.615;    //m
     aftCgLimit          = 1.440;    //m
     comCorrection[]     = {0.0, 0.0, 0.224};
-    //Casual mode center of mass
-    casualModeCom[]     = {0.0, 1.56, 1.225};
+    //Inertia tensor about the center of mass, model space, kg m2: inertia[] {pitch, roll, yaw},
+    //inertiaProducts[] {xy, xz, yz}. Read with useCoreRigidBody. The AH-64A's (NASA TM 108863
+    //table 1) scaled by mass to 4,923 kg and by the rotor diameter squared (13.0 / 14.63 m).
+    inertia[]           = {28603, 5163, 28828};
+    inertiaProducts[]   = {0, 0, 3300};
 
 /////////////////////////////////////////////////////////////////////////////////////////////
 // Indexed mass items ///////////////////////////////////////////////////////////////////////

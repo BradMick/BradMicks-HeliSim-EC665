@@ -1,5 +1,43 @@
 # Changelog
 
+## 1.3.0.0
+
+**Requires HeliSim Core 1.6.0.0.** NOT FLOWN.
+
+- Flies on Core's rigid body: HeliSim moves the aircraft itself. Inertia is the AH-64A's (NASA
+  TM 108863, table 1) scaled to the Tiger's mass and rotor diameter.
+- Rolls on Core's wheels: two braked mains and a castoring tail wheel. BW-Mod's model keeps its
+  own gear animation and ground contact, so a fast rolling landing can still damage the aircraft
+  (Arma's ground contact, not HeliSim's).
+- Parking brake and tail wheel lock, from either seat. Keyboard rate command and auto taxi.
+- Main rotor mast tilted 3 deg forward (`rotation[]` -3, the pack author's figure). The pivot moves
+  to {0, 1.525, 1.271} so the hub stays at {0, 1.56, 1.93}. The fit trims 129 kt at the mast tilt,
+  3 deg nose low.
+- Whole aircraft refit in Core's wind tunnel at 4,923 kg, sea level, 15 C, on the centre of mass
+  and bounding centre read in game: main rotor tables, tail rotor rows, side force, cyclic
+  coefficients for the full-stick rates, cone angle 6.74 deg, main blade chord 0.52 m, front
+  fuselage drag at sea level (the rows above are stand-ins rising from it as the AH-64D's do:
+  there is no Tiger altitude chart),
+  torque reaction 1.00 on both rotors. Fit record: Core's `python/dev/fits/ec665.txt`.
+- The two tail fins mirrored so they toe against the torque reaction. Done by hand in
+  `helisim_wings.hpp`: fm.p3d still has the old toe, and regenerating the wings undoes it.
+- Stability augmentation and holds rescaled for the new control power; auto pedal reworked for
+  the rigid body.
+- Core 1.6 config: rotor table airspeeds in kt, `autoTorque` per fpm; the auto attitude rows and
+  `casualModeCom` removed (Core no longer reads them).
+- Against the targets, in Core's rig at 4,923 kg, sea level:
+  - Torque, points above the power curve: +2.2 / +0.8 / -0.3 / -0.1 / +0.3 / +0.5 / +1.3 / +2.1 /
+    +2.6 at 0 / 21 / 41 / 70 / 88 / 96 / 121 / 129 / 138 kt (the hover 69.1% against 66.9%).
+  - 129 kt trims 3.32 deg nose low against the mast's 3.
+  - Full stick in the hover, from step 2's ratefit (before steps 3 to 6): pitch -151.6 / +88.4 deg/s
+    (target 120, the user's choice after the first flight, the UH-60's starting figure with no
+    source; 94, the AH-64D's, before), roll -117.4 / +116.6 (target 117).
+  - Pedal per inch about the hover trim: left 62.0 kNm, right 59.0 (target 59).
+  - Forward stick at 138 kt: 0.709 of full.
+  - Not fitted: the front drag above sea level (stand-ins rising as the AH-64D's do; no Tiger
+    altitude chart).
+  - Forward-flight auto pedal limit 0.50, as the AH-64D's and UH-60's (the user's choice).
+
 ## 1.2.2.0
 
 **Requires HeliSim Core 1.4.4.0.**

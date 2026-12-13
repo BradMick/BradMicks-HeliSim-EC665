@@ -32,7 +32,7 @@
     rotorAirfoil[]       = {"NACA 4418", "NACA 0012"};   //section name, see helisim_airfoils.hpp
     rotorBladeCutout[]   = {1.15,   0.15};    //m, root cutout
     rotorBladeLength[]   = {7.315,  1.402};  //m
-    rotorBladeChord[]    = {0.533,  0.253};  //m
+    rotorBladeChord[]    = {0.520,  0.253};  //m
     rotorBladeTwist[]    = {-9,     -8};        //deg
     rotorBladeMass[]     = {72.108, 5.131}; //kg
     rotorDelta3[]        = {0.5,    0.5};      //pitch-flap coupling
