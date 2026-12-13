@@ -2,7 +2,7 @@
 
 ## 1.3.0.0
 
-**Requires HeliSim Core 1.6.0.0.** Flown 2026-12-13 on HeliSim Core 1.6.1.0 (release/1.6.1, not yet released).
+**Requires HeliSim Core 1.6.1.0.** Flown 2026-12-13 on HeliSim Core 1.6.1.0.
 
 - Flies on Core's rigid body: HeliSim moves the aircraft itself. Inertia is the AH-64A's (NASA
   TM 108863, table 1) scaled to the Tiger's mass and rotor diameter.
@@ -49,8 +49,8 @@
 - HMD trim ball, pilot and gunner: BW-Mod's helmet display ball showed bank; it now shows
   HeliSim's ball (`bmkhs_aero_beta_g`), full scale at 0.15 g as the AH-64D's and UH-60's, set on
   each crew member's own machine as on the AH-64D. BW-Mod's display drew it on the high side, so
-  the override swaps its ends. Flown 2026-12-13 in the pilot's seat: "ball reads correct now"; the
-  gunner's seat not yet flown.
+  the override swaps its ends. Flown 2026-12-13: in the pilot's seat "ball reads correct now", in the
+  gunner's "fine".
 - Engine compressor map smoothed, with Core 1.6.1.0's `compressor_map.py --smooth`. Four rows the
   1.2.1.0 rebuild kept, which Core's generator drops, made a step just below MCP: torque jumped
   about 25% for 0.4% Ng, collective 0.64-0.84 held Ng on it, and below 25 fps the governor cycled
