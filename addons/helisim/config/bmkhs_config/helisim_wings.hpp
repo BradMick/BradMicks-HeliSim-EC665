@@ -31,9 +31,10 @@
             numElements    = 4;
             airfoil        = "NACA 4418";
             chordLinePos   = 0.25;
+            dynPressureRatio = 0.4;   //the pack author's choice, made on the NACA 4418 section; no Tiger source
             panels[] =
             {
-              {{ 1.724,-5.761,-0.365},{-1.575,-5.761,-0.365},{-1.715,-6.558,-0.435},{ 1.584,-6.558,-0.435}}
+              {{ 1.623,-5.761,-0.365},{-1.689,-5.761,-0.365},{-1.591,-6.558,-0.435},{ 1.707,-6.558,-0.435}}
             };
         };
         class Wing04 {
@@ -47,30 +48,30 @@
               {{ 0.000,-4.900,-0.068},{ 0.000,-6.863, 1.700},{ 0.000,-7.636, 1.700},{ 0.000,-6.250,-0.240}}
             };
         };
-        //Wing05 and Wing06 mirrored by hand: fm.p3d draws both fins toed the way of the torque
-        //reaction, the stabilizer skewed with them. Regenerating from fm.p3d undoes this.
+        //End plates toed trailing edge right, 7 deg on the left and 6 on the right, the stabilizer's
+        //ends with them: the pack author's figures from a three-view drawing. fm.p3d matches.
         class Wing05 {
             name           = "leftVerticalFin";
             facing         = "right";
             numElements    = 2;
-            airfoil        = "NACA 0012";
+            airfoil        = "Laminar Flat Plate";
             chordLinePos   = 0.25;
             panels[] =
             {
-              {{ 1.733,-6.653, 0.520},{ 1.563,-5.688,-0.340},{ 1.721,-6.585,-0.340},{ 1.851,-7.323, 0.520}}
-             ,{{ 1.563,-5.693,-0.340},{ 1.584,-5.812,-0.720},{ 1.664,-6.265,-0.720},{ 1.721,-6.591,-0.340}}
+              {{-1.579,-6.655, 0.520},{-1.699,-5.682,-0.340},{-1.587,-6.587,-0.340},{-1.496,-7.330, 0.520}}
+             ,{{-1.697,-5.687,-0.340},{-1.683,-5.807,-0.720},{-1.627,-6.263,-0.720},{-1.586,-6.592,-0.340}}
             };
         };
         class Wing06 {
             name           = "rightVerticalFin";
             facing         = "right";
             numElements    = 2;
-            airfoil        = "NACA 0012";
+            airfoil        = "Laminar Flat Plate";
             chordLinePos   = 0.25;
             panels[] =
             {
-              {{-1.567,-6.653, 0.520},{-1.737,-5.688,-0.340},{-1.579,-6.585,-0.340},{-1.449,-7.323, 0.520}}
-             ,{{-1.737,-5.693,-0.340},{-1.716,-5.812,-0.720},{-1.636,-6.265,-0.720},{-1.579,-6.591,-0.340}}
+              {{ 1.717,-6.656, 0.520},{ 1.614,-5.681,-0.340},{ 1.710,-6.587,-0.340},{ 1.788,-7.332, 0.520}}
+             ,{{ 1.616,-5.686,-0.340},{ 1.628,-5.805,-0.720},{ 1.676,-6.263,-0.720},{ 1.711,-6.592,-0.340}}
             };
         };
     };

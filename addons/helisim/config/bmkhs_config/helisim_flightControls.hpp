@@ -15,21 +15,22 @@
 //power (guide, step 9): pitch x11.86 and roll x3.50 (cyclic coefficient x chord), yaw x4.31 (pedal
 //yaw power, 267 -> 62 kNm); then roll x0.9954 (rollLiftCoef 0.0860 -> 0.0864); then, for the
 //120 deg/s pitch rate, pitch x0.6690 (pitchLiftCoef 0.0566 -> 0.0846) and roll x0.9942 (0.0864 ->
-//0.0869). The limits are the aircraft's and unchanged.
+//0.0869); then, for the new tail, pitch x1.0071 (0.0846 -> 0.0840) and roll x1.0046 (0.0869 -> 0.0865).
+//The limits are the aircraft's and unchanged.
     class FMC {
         class Sas {
             gate[]      = {};
-            pitch[]     = {0.01032, 0.0000, 0.0001389, 0.00};
-            roll[]      = {0.002946, 0.0000, 0.00006065, 0.00};
+            pitch[]     = {0.01039, 0.0000, 0.0001399, 0.00};
+            roll[]      = {0.002960, 0.0000, 0.00006093, 0.00};
             yaw[]       = {0.02239, 0.003747, 0.001895, 0.002523};
         };
         class AttitudeHold {
             gate[]      = {};
             subModes[]  = {"pos", "vel", "att"};
-            posPitch[]  = {0.1528, 0.007145, 0.1230, 0.1};     //position / velocity hold
-            posRoll[]   = {0.04852, 0.006238, 0.07971, 0.1};
-            attPitch[]  = {0.3671, 0.009922, 0.1786, 0.1};
-            attRoll[]   = {0.06932, 0.002599, 0.03119, 0.1};
+            posPitch[]  = {0.1539, 0.007196, 0.1239, 0.1};     //position / velocity hold
+            posRoll[]   = {0.04874, 0.006267, 0.08008, 0.1};
+            attPitch[]  = {0.3697, 0.009993, 0.1799, 0.1};
+            attRoll[]   = {0.06964, 0.002611, 0.03133, 0.1};
         };
         class AltitudeHold {
             gate[]      = {};
@@ -48,11 +49,11 @@
 
     //Rate command, auto pedal and auto taxi: the AH-64D's rows scaled by its hover control power over
     //the Tiger's (deg/s2 per unit, Core's rig): pitch x1.44, roll x0.96, yaw x0.57; then roll x0.9954
-    //(rollLiftCoef 0.0860 -> 0.0864), and for the 120 deg/s pitch rate pitch x0.6690 and roll x0.9942,
-    //as the SAS above.
+    //(rollLiftCoef 0.0860 -> 0.0864), for the 120 deg/s pitch rate pitch x0.6690 and roll x0.9942, and
+    //for the new tail pitch x1.0071 and roll x1.0046, as the SAS above.
     //Keyboard rate command: control per deg/s of rate error
-    pidRateCommandPitch[] = {0.02890, 0.1445, 0.0002890, 1.0};
-    pidRateCommandRoll[]  = {0.01425, 0.07126, 0.0001425, 1.0};
+    pidRateCommandPitch[] = {0.02911, 0.1455, 0.0002911, 1.0};
+    pidRateCommandRoll[]  = {0.01432, 0.07159, 0.0001432, 1.0};
     pidRateCommandYaw[]   = {0.0456, 0.114, 0.000456, 1.0};
     //Auto-pedal - the pilot's feet: the hover and nose-to-tail limit is the whole pedal (the hover
     //alone takes 0.33 right). Forward flight's limit is 0.50, as the AH-64D's (line 52) and UH-60's
@@ -61,6 +62,6 @@
     pidAutoPedalNtt[]   = {0.0684, 0.01824, 0.0228, 1.00};
     pidAutoPedalAero[]  = {1.368, 4.56, 0.0171, 0.50};
     //Keyboard auto taxi: cyclic per kt of taxi speed error
-    pidAutoTaxi[]       = {0.04956, 0.009915, 0.0000, 0.15};
+    pidAutoTaxi[]       = {0.04991, 0.009986, 0.0000, 0.15};
     //Its roll, rolling on the wheels: cyclic per deg/s of roll rate, the limit the most cyclic
-    pidAutoTaxiRoll[]   = {0.0000, 0.09501, 0.0000, 0.30};
+    pidAutoTaxiRoll[]   = {0.0000, 0.09545, 0.0000, 0.30};

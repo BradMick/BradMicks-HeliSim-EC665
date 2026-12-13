@@ -2,7 +2,7 @@
 
 ## 1.3.0.0
 
-**Requires HeliSim Core 1.6.0.0.** NOT FLOWN.
+**Requires HeliSim Core 1.6.0.0.** Flown 2026-12-13 on HeliSim Core 1.6.1.0 (release/1.6.1, not yet released).
 
 - Flies on Core's rigid body: HeliSim moves the aircraft itself. Inertia is the AH-64A's (NASA
   TM 108863, table 1) scaled to the Tiger's mass and rotor diameter.
@@ -10,30 +10,51 @@
   own gear animation and ground contact, so a fast rolling landing can still damage the aircraft
   (Arma's ground contact, not HeliSim's).
 - Parking brake and tail wheel lock, from either seat. Keyboard rate command and auto taxi.
-- Main rotor mast tilted 3 deg forward (`rotation[]` -3, the pack author's figure). The pivot moves
-  to {0, 1.525, 1.271} so the hub stays at {0, 1.56, 1.93}. The fit trims 129 kt at the mast tilt,
-  3 deg nose low.
+- Main rotor mast tilted 3 deg forward and 1 deg right (`rotation[]` -3, 1, the pack author's
+  figures). The pivot moves to {-0.012, 1.525, 1.271} so the hub stays at {0, 1.56, 1.93}. The fit
+  trims 129 kt at the mast tilt, 3 deg nose low.
+- Tail rotor canted 5 deg, thrust leaning forward (`rotation[]` -5, the pack author's figure). The
+  pivot moves to {0.002, -6.528, 1.225} so the hub stays at {0.56, -6.577, 1.225}.
 - Whole aircraft refit in Core's wind tunnel at 4,923 kg, sea level, 15 C, on the centre of mass
   and bounding centre read in game: main rotor tables, tail rotor rows, side force, cyclic
   coefficients for the full-stick rates, cone angle 6.74 deg, main blade chord 0.52 m, front
   fuselage drag at sea level (the rows above are stand-ins rising from it as the AH-64D's do:
   there is no Tiger altitude chart),
   torque reaction 1.00 on both rotors. Fit record: Core's `python/dev/fits/ec665.txt`.
-- The two tail fins mirrored so they toe against the torque reaction. Done by hand in
-  `helisim_wings.hpp`: fm.p3d still has the old toe, and regenerating the wings undoes it.
+- Tail fins toed trailing edge right, 7 deg on the left and 6 on the right, the stabilizer's ends
+  turned with them (the pack author's figures, from a three-view drawing). The fin names now match
+  their sides. fm.p3d changed to match, and its 31 animation frames (each an unmoved copy of the
+  points, which Object Builder drew instead of them) removed.
+- Both end fins on a flat-plate section of their own, `"Laminar Flat Plate"`: they are plates (the
+  pack author). Lift to 8 deg from thin-airfoil theory and at 15 and 30 deg from NACA TN 3221's
+  wall-corrected plate pressures, drag from the plate's normal force plus a laminar-start flat-plate
+  skin friction. The stabilizer stays NACA 4418 at its 5 deg, the pack author's choice on the fit
+  record's measurement: on the plate it trimmed 129 kt 4.7 deg nose low and was unstable in pitch at
+  138 kt. The centre fin stays NACA 4418. Not in fm.p3d: the generator writes its own sections, so
+  regenerating the wings puts them back. How it is made: Core's AIRCRAFT_GUIDE.md, "A section of
+  your own".
+- Stabilizer facing down, so its camber pushes the tail down at speed, and the centre fin facing
+  left, as the config had them. fm.p3d drew both the other way; its faces reversed to match.
+- Horizontal stabilizer in 0.4 of the free stream's dynamic pressure (`dynPressureRatio`), the pack
+  author's choice, where it gave the AH-64D's pitch stiffness at speed. At full dynamic pressure the
+  4418 took the pitch authority away in forward flight. No Tiger source. Not in fm.p3d: the
+  generator does not write it, so regenerating the wings drops it.
+- The 1 deg mast tilt, the tail rotor cant, the fin toe, the stabilizer's dynamic pressure and the
+  plate end fins came after the first refit. The whole aircraft is refit on them from step 1, and
+  the figures below are from it.
 - Stability augmentation and holds rescaled for the new control power; auto pedal reworked for
   the rigid body.
 - Core 1.6 config: rotor table airspeeds in kt, `autoTorque` per fpm; the auto attitude rows and
   `casualModeCom` removed (Core no longer reads them).
 - Against the targets, in Core's rig at 4,923 kg, sea level:
-  - Torque, points above the power curve: +2.2 / +0.8 / -0.3 / -0.1 / +0.3 / +0.5 / +1.3 / +2.1 /
-    +2.6 at 0 / 21 / 41 / 70 / 88 / 96 / 121 / 129 / 138 kt (the hover 69.1% against 66.9%).
-  - 129 kt trims 3.32 deg nose low against the mast's 3.
-  - Full stick in the hover, from step 2's ratefit (before steps 3 to 6): pitch -151.6 / +88.4 deg/s
-    (target 120, the user's choice after the first flight, the UH-60's starting figure with no
-    source; 94, the AH-64D's, before), roll -117.4 / +116.6 (target 117).
+  - Torque, points above the power curve: +2.3 / +0.8 / -0.5 / -0.3 / -0.3 / -0.3 / -0.4 / -0.3 /
+    -0.2 at 0 / 21 / 41 / 70 / 88 / 96 / 121 / 129 / 138 kt (the hover 69.2% against 66.9%).
+  - 129 kt trims 3.13 deg nose low against the mast's 3.
+  - Full stick in the hover: pitch -151.7 / +88.3 deg/s (target 120, the user's choice after the
+    first flight, the UH-60's starting figure with no source; 94, the AH-64D's, before), roll
+    -114.1 / +119.9 (target 117).
   - Pedal per inch about the hover trim: left 62.0 kNm, right 59.0 (target 59).
-  - Forward stick at 138 kt: 0.709 of full.
+  - Forward stick at 138 kt: 0.517 of full.
   - Not fitted: the front drag above sea level (stand-ins rising as the AH-64D's do; no Tiger
     altitude chart).
   - Forward-flight auto pedal limit 0.50, as the AH-64D's and UH-60's (the user's choice).

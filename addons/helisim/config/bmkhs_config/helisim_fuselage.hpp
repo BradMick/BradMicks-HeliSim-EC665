@@ -11,11 +11,11 @@
             //Tiger altitude chart, so the 0 ft row rises as the AH-64D's did (fits/uh60.txt, oh6a.txt).
             dragCoefTable[] =
             {
-             {   0, 0.532}
-            ,{2000, 0.643}
-            ,{4000, 0.683}
-            ,{6000, 0.738}
-            ,{8000, 0.824}
+             {   0, 0.403}
+            ,{2000, 0.487}
+            ,{4000, 0.517}
+            ,{6000, 0.559}
+            ,{8000, 0.624}
             };
             panels[] =
             {
