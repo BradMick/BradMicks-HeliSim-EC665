@@ -51,6 +51,15 @@
   each crew member's own machine as on the AH-64D. BW-Mod's display drew it on the high side, so
   the override swaps its ends. Flown 2026-12-13 in the pilot's seat: "ball reads correct now"; the
   gunner's seat not yet flown.
+- Engine compressor map smoothed, with Core 1.6.1.0's `compressor_map.py --smooth`. Four rows the
+  1.2.1.0 rebuild kept, which Core's generator drops, made a step just below MCP: torque jumped
+  about 25% for 0.4% Ng, collective 0.64-0.84 held Ng on it, and below 25 fps the governor cycled
+  the torque at 2 Hz - the hitch at some collective positions (in Core's rig 0.10-0.83 peak to
+  peak at 22-15 fps). Smoothed, a held collective's torque holds still at 20 and 15 fps. On the
+  airflow trim the map was fitted on, the ratings land within 1 point of N1 and 9 C of T45 of the
+  book. Max torque at sea level moves -7.7 to +1.5 points (cold days and 45 C lower), the pack
+  author's choice. At 15 C the TGT tape crosses 894 C at about 92% torque (94% before). Flown
+  2026-12-13: "everything checks out".
 - Against the targets, in Core's rig at 4,923 kg, sea level:
   - Torque, points above the power curve: +2.3 / +0.8 / -0.5 / -0.3 / -0.3 / -0.3 / -0.4 / -0.3 /
     -0.2 at 0 / 21 / 41 / 70 / 88 / 96 / 121 / 129 / 138 kt (the hover 69.2% against 66.9%).
