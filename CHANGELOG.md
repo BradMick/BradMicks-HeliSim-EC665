@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.3.1.0
+
+**Requires HeliSim Core 1.6.1.0.** Flown 2026-12-23 on HeliSim Core 1.6.1.0.
+
+- Pedals follow the main rotor's power: about half right pedal in the hover, neutral in level flight
+  at 90 kt, then progressively more right. More power than level flight takes needs more right pedal.
+- Centered pedals hold the nose straight on the ground with the collective down.
+- Full right pedal is set for 60 deg/s in the hover. Full left is on the line through full right and
+  center. The tail rotor's `controlMap[]` is out. Fit record: Core's `python/dev/fits/ec665.txt`.
+
 ## 1.3.0.0
 
 **Requires HeliSim Core 1.6.1.0.** Flown 2026-12-13 on HeliSim Core 1.6.1.0.
