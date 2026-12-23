@@ -1,8 +1,8 @@
 # Changelog
 
-## Unreleased
+## 1.3.1.0
 
-For HeliSim Core 1.6.1.0. Flown 2026-12-23.
+**Requires HeliSim Core 1.6.1.0.** Flown 2026-12-23 on HeliSim Core 1.6.1.0.
 
 - Pedals follow the main rotor's power: about half right pedal in the hover, neutral in level flight
   at 90 kt, then progressively more right. More power than level flight takes needs more right pedal.
