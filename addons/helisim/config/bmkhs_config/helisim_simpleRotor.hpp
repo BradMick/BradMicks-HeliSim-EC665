@@ -146,32 +146,22 @@
             reacTqScalar     = 1.00;
             autoTorque       = 0.0;
 
-            //Pedal through controlMap is the table key: the map is the feel (the H-60's), the
-            //three rows are left / mid / right. Rows from Core's python/dev/tailfit.py: each column
-            //keeps the thrust its trim needs at the target pedal, with 59 kNm of yaw per inch about
-            //it. The main rotor turns clockwise, so right pedal carries the torque.
-            controlMap[] = {
-                {-1.00, -1.0000},
-                {-0.75, -0.8875},
-                {-0.50, -0.6250},
-                {-0.25, -0.2700},
-                { 0.00,  0.0000},
-                { 0.25,  0.3900},
-                { 0.50,  0.7000},
-                { 0.75,  0.8900},
-                { 1.00,  1.0000}
-            };
+            //Core's python/dev/tailfit.py, 60 deg/s and neutral at 90 kt. Level flight pedal follows the main
+            //rotor's power curve at 4,923 kg, sea level, 15 C: 0.46 right in the OGE hover, 0 at 90 kt, 0.75
+            //right at 138. Zero pedal cancels the main rotor's torque on the ground, the collective full down.
+            //The main rotor turns clockwise, so full right is the anchor and full left is on the line.
+            //Flown 2026-12-23.
             liftCoefTable[] = {
                          {"A/S",      0,   20.6,   41.2,     70,     88,   96.2,  120.8,    129,  138.2}
-                        ,{-1.00,-0.3684,-0.2256,-0.3293,-0.4078,-0.3184,-0.3461,-0.4996,-0.6589,-0.5327}
-                        ,{ 0.00, 0.1394, 0.1956, 0.3938, 0.3165, 0.2909, 0.3462, 0.5350, 0.6582, 0.9748}
-                        ,{ 1.00, 0.6472, 0.6167, 1.1168, 1.0409, 0.9001, 1.0386, 1.5696, 1.9754, 2.4824}
+                        ,{-1.00,-0.6121,-0.3352,-0.7239,-0.8606,-0.8222,-1.0484,-2.5471,-4.6466,-15.1503}
+                        ,{ 0.00, 0.0746, 0.1951, 0.2949, 0.1819, 0.1183, 0.0867,-0.3504,-1.1615,-6.1151}
+                        ,{ 1.00, 0.7613, 0.7254, 1.3137, 1.2244, 1.0588, 1.2217, 1.8463, 2.3237, 2.9201}
                         };
             dragCoefTable[] = {
                          {"A/S",      0,   20.6,   41.2,     70,     88,   96.2,  120.8,    129,  138.2}
                         ,{-1.00, 0.0240, 0.0248, 0.0235, 0.0244, 0.0257, 0.0251, 0.0245, 0.0217, 0.0233}
-                        ,{ 0.00, 0.0414, 0.0449, 0.0599, 0.0512, 0.0482, 0.0518, 0.0634, 0.0706, 0.0897}
-                        ,{ 1.00, 0.0897, 0.0812, 0.1174, 0.1043, 0.0907, 0.0991, 0.1302, 0.1548, 0.1838}
+                        ,{ 0.00, 0.0392, 0.0449, 0.0549, 0.0462, 0.0418, 0.0418, 0.0301, 0.0217, 0.0233}
+                        ,{ 1.00, 0.1006, 0.0906, 0.1331, 0.1178, 0.1018, 0.1116, 0.1481, 0.1771, 0.2111}
                         };
         };
     };
