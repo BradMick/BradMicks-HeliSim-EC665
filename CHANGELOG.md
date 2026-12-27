@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+**Requires HeliSim Core 1.6.2.0.** Flown 2026-12-27.
+
+- Handles as the AH-64D does: full stick turns it at 44 deg/s in pitch and 78 in roll, the same at every airspeed, the SAS off. Roll is about two thirds of what it was; pitch is a little less.
+- A hover at 6,000 kg out of ground effect leaves 20% of the right pedal. At 4,923 kg it takes 0.58 right, and full right turns it at 56 deg/s against the torque. Neutral at 90 kt and a quarter right at 140, where it was three quarters.
+- Held keys ask for the AH-64D's: 30 deg/s in pitch, 53 in roll and 34 on the pedals. The SAS, hold and auto pedal gains are resized to match.
+- Ground effect goes by the rotor hub's height, as strong on the wheels as before.
+
 ## 1.3.1.0
 
 **Requires HeliSim Core 1.6.1.0.** Flown 2026-12-23 on HeliSim Core 1.6.1.0.

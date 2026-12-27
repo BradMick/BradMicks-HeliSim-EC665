@@ -18,6 +18,9 @@ include = [
     "README.md",
     "mod.cpp",
 ]
+exclude = [
+    "**/logs/**",
+]
 
 [hemtt.release]
 sign = true
